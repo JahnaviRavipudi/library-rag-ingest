@@ -6,6 +6,13 @@ Akash Muthukumar · Bhavana Thumma · Devansh Agrawal · Jahnavi Ravipudi · Sah
 
 A hybrid search and RAG-powered book recommendation system built on 962K books and 11M reader reviews.
 
+> **My part (Jahnavi Ravipudi):** I built the retrieval-augmented generation (RAG) and serving layer that sits on top of the team's ingestion and embedding pipeline:
+> - **Hybrid search:** BM25 (Postgres full-text search), metadata cosine and review cosine (pgvector), merged with weighted Reciprocal Rank Fusion. See [`app/services/search.py`](app/services/search.py).
+> - **Query classification:** routes each query to exact, thematic, attribute or similarity weights, with a regex fallback. See [`app/services/query_classifier.py`](app/services/query_classifier.py).
+> - **RAG recommendations:** grounded LLM answers that only explain books the retriever picked, with a deterministic fallback when no LLM key is set. See [`app/services/rag.py`](app/services/rag.py).
+> - **FastAPI backend:** search, book detail, recommendation, inventory and analytics endpoints, documented in [`docs/API_BRIEF.md`](docs/API_BRIEF.md).
+> - **Frontend and deployment:** the single-file React UI ([`static/index.html`](static/index.html)) and the Render deployment config ([`render.yaml`](render.yaml)).
+
 ---
 
 ## Demo
